@@ -23,6 +23,11 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
+    @ExceptionHandler(TransferNegativeFundsException.class)
+    public ResponseEntity<Map<String,Object>> handleNegativeFunds(TransferNegativeFundsException e){
+        return buildError(HttpStatus.BAD_REQUEST,e.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, Object> body = new HashMap<>();
