@@ -1,0 +1,18 @@
+# Maven & Gradle
+target/
+!.mvn/wrapper/maven-wrapper.jar
+build/
+.gradle/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
