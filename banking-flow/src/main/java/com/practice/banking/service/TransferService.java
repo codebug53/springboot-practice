@@ -4,6 +4,7 @@ import com.practice.banking.dto.TransferRequest;
 import com.practice.banking.dto.TransferResponse;
 import com.practice.banking.exception.AccountNotFoundException;
 import com.practice.banking.exception.InsufficientFundsException;
+import com.practice.banking.exception.TransferNegativeFundsException;
 import com.practice.banking.model.Account;
 import com.practice.banking.model.TransactionRecord;
 import com.practice.banking.model.TransactionType;
@@ -12,6 +13,8 @@ import com.practice.banking.repository.AccountRepository;
 import com.practice.banking.repository.TransactionRecordRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 @Service
 public class TransferService {
@@ -27,7 +30,7 @@ public class TransferService {
     }
 
     @Transactional
-    public synchronized TransferResponse transfer(TransferRequest request) {
+    public synchronized TransferResponse transfer(TransferRequest request)  {
         if (request.getFromAccountNumber().equals(request.getToAccountNumber())) {
             throw new IllegalArgumentException("Source and destination accounts must be different");
         }
@@ -42,6 +45,9 @@ public class TransferService {
             throw new InsufficientFundsException(request.getFromAccountNumber());
         }
 
+        if(request.getAmount().compareTo(BigDecimal.ZERO) <= 0){
+            throw new TransferNegativeFundsException(request.getAmount());
+        }
         fromAccount.setBalance(fromAccount.getBalance().subtract(request.getAmount()));
         toAccount.setBalance(toAccount.getBalance().add(request.getAmount()));
 
