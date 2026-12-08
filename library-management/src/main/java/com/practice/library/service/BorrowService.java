@@ -85,7 +85,7 @@ public class BorrowService {
         }
 
         LocalDate effectiveReturnDate = returnDate != null ? returnDate : LocalDate.now();
-        long overdueDays = ChronoUnit.DAYS.between(effectiveReturnDate, record.getDueDate());
+        long overdueDays = ChronoUnit.DAYS.between(record.getDueDate(),effectiveReturnDate);
         BigDecimal fine = BigDecimal.ZERO;
         if (overdueDays > 0) {
             fine = DAILY_FINE_RATE.multiply(BigDecimal.valueOf(overdueDays));
